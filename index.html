@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d12" />
+  <meta name="description" content="Профессиональный ремонт и обслуживание принтеров и МФУ. Диагностика, ремонт узлов, профилактика и выезд инженера." />
+  <title>PRINTLAB — сервис печатной техники</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" />
+  <style>
+    /* PRINTLAB. Every colour and font below comes from the tokens in :root. */
+    :root {
+      color-scheme: dark;
+      --bg: #090d12;
+      --ink: #f3f6f8;
+      --ink-2: #b5c0ca;
+      --ink-3: #9aa8b3;
+      --ink-4: #8f9ca8;
+      --muted: #9daab6;
+      --accent: #9ce8dc;
+      --accent-2: #78bdf1;
+      --on-accent: #081015;
+      --accent-rgb: 156 232 220;
+      --frost-rgb: 221 235 247;
+      --shade-rgb: 7 11 15;
+      --shade-2-rgb: 8 14 20;
+      --field-rgb: 5 11 16;
+      --white-rgb: 255 255 255;
+      --tint-a-rgb: 52 104 126;
+      --tint-b-rgb: 50 87 104;
+      --tint-c-rgb: 54 118 131;
+      --grid-rgb: 185 211 224;
+      --thumb-rgb: 130 150 165;
+      --white: #fff;
+      --stage-lit: #17232c;
+      --stage-mid: #0c131a;
+      --panel-lit: #20323d;
+      --panel-mid: #101a22;
+      --panel-deep: #0b1117;
+      --line: rgb(var(--frost-rgb) / .12);
+      --line-strong: rgb(var(--frost-rgb) / .2);
+      --night: #101820;
+      --paper: #e9eef0;
+      --paper-ink: #101820;
+      --paper-ink-2: #4f5d68;
+      --paper-accent: #2d756c;
+      --paper-line: rgb(8 24 31 / .14);
+      --thumb: #6f8493;
+      --thumb-active: #25a595;
+      --font-display: "Geologica", "Onest", system-ui, sans-serif;
+      --font-body: "Onest", system-ui, sans-serif;
+      --max: 1240px;
+      --gutter: max(32px, calc((100vw - var(--max)) / 2));
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    html.is-dragging-scroll { scroll-behavior: auto; user-select: none; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 400 16px/1.5 var(--font-body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 75% 15%, rgb(var(--tint-a-rgb) / .13), transparent 34%), radial-gradient(ellipse at 12% 72%, rgb(var(--tint-b-rgb) / .09), transparent 32%); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(calc(100% - 64px), var(--max)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .8; }
+    .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    [data-count], [data-clock] { font-variant-numeric: tabular-nums; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 22px; border: 1px solid transparent; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .25s var(--ease-out), background-color .25s ease, border-color .25s ease, color .25s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn-primary { color: var(--on-accent); background: var(--accent); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent), var(--white) 30%); }
+    .btn-ghost { border-color: var(--line-strong); background: rgb(var(--white-rgb) / .025); color: var(--ink); }
+    .btn-ghost:hover { border-color: rgb(var(--accent-rgb) / .65); background: rgb(var(--accent-rgb) / .07); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Specular edge treatment for the site's action buttons.
+       The original button fills are intentionally preserved. */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      border-radius: 18px;
+      border-color: transparent;
+      transition: transform .25s var(--ease-out), filter .25s ease;
+    }
+    .btn-primary { --spec-line: 190, 255, 246; --spec-base: 86, 174, 163; }
+    .btn-ghost { --spec-line: 238, 248, 255; --spec-base: 112, 132, 145; }
+    .btn:hover { filter: brightness(1.045); }
+    .btn:active { transform: scale(.975); }
+    .btn:focus-visible { outline-offset: 5px; }
+    .btn .specular-edge {
+      position: absolute;
+      inset: -24px;
+      z-index: 1;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      pointer-events: none;
+      overflow: visible;
+    }
+    .btn > :not(.specular-edge) { position: relative; z-index: 2; }
+    .btn:disabled .specular-edge { opacity: .35; }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+
+
+    /* Text links (not buttons): the label lifts a little and is underlined on hover. The link box itself stays put. */
+    .tlink { display: inline-block; padding-block: 8px; margin-block: -8px; }
+    .tl { display: inline-block; position: relative; transition: transform .28s var(--ease-out), color .2s ease; }
+    .tl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .32s var(--ease-out); }
+    @media (hover: hover) {
+      .tlink:hover .tl { transform: translateY(-2px); color: var(--accent); }
+      .tlink:hover .tl::after { transform: scaleX(1); }
+    }
+    .tlink:focus-visible .tl { transform: translateY(-2px); color: var(--accent); }
+    .tlink:focus-visible .tl::after { transform: scaleX(1); }
+
+    /* Header */
+    .site-header { position: absolute; z-index: 30; top: 0; left: 0; width: 100%; padding: 24px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: var(--accent); padding-block: 0; margin-block: 0; }
+    .brand-mark { width: 31px; height: 31px; border: 1px solid rgb(var(--accent-rgb) / .55); border-radius: 10px; display: grid; place-items: center; position: relative; transform: rotate(-8deg); }
+    .brand-mark::before { content: ""; width: 13px; height: 10px; border: 2px solid var(--accent); border-bottom-width: 4px; border-radius: 2px; transform: rotate(8deg); }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+    .nav-contact { display: flex; align-items: center; gap: 18px; }
+    .nav-phone { font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+    .nav-cta { min-height: 44px; padding: 0 18px; font-size: 12px; }
+
+    /* The opening story: one pinned WebGL stage. Scrolling is the only thing that drives it. */
+    .visual-story { height: 270svh; min-height: 1900px; position: relative; }
+    .visual-sticky { position: sticky; top: 0; height: 100svh; min-height: 650px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 69% 50%, var(--stage-lit) 0%, var(--stage-mid) 44%, var(--bg) 78%); }
+    .visual-sticky::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(90deg, rgb(var(--shade-rgb) / .92) 0%, rgb(var(--shade-rgb) / .7) 26%, rgb(var(--shade-rgb) / .08) 50%, rgb(var(--shade-rgb) / .2) 100%), linear-gradient(0deg, rgb(var(--shade-rgb) / .55), transparent 23%, transparent 76%, rgb(var(--shade-rgb) / .35)); }
+    #printerCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+    .webgl-fallback { position: absolute; z-index: 5; right: 24px; bottom: 96px; max-width: 300px; padding: 14px 16px; border: 1px solid rgb(var(--accent-rgb) / .25); border-radius: 12px; background: rgb(var(--shade-2-rgb) / .85); color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+    .stage-grid { position: absolute; z-index: 1; inset: 0; opacity: .16; pointer-events: none; background-image: linear-gradient(rgb(var(--grid-rgb) / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid-rgb) / .08) 1px, transparent 1px); background-size: 80px 80px; mask-image: linear-gradient(90deg, transparent 10%, var(--bg) 55%, transparent 100%); }
+
+    .hero-copy { position: absolute; z-index: 3; left: var(--gutter); top: 50%; width: min(520px, 43vw); transform: translateY(-46%); pointer-events: none; transition: opacity .5s var(--ease-out), transform .7s var(--ease-out), visibility 0s; }
+    .hero-copy .eyebrow { margin-bottom: 25px; }
+    .hero-copy h1 { margin: 0; font-size: clamp(50px, 6.2vw, 92px); max-width: 560px; }
+    .hero-copy h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy p { margin: 27px 0 30px; max-width: 430px; color: var(--ink-2); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; pointer-events: auto; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 42px; color: var(--ink-4); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-note i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .is-exploding .hero-copy { opacity: 0; visibility: hidden; transform: translateY(-50%) translateX(-18px); transition-delay: 0s, 0s, .5s; }
+    .is-exploding .hero-actions { pointer-events: none; }
+
+    .breakdown-copy { position: absolute; z-index: 4; left: var(--gutter); top: 50%; width: min(440px, 34vw); opacity: 0; visibility: hidden; transform: translateY(-42%) translateX(-18px); pointer-events: none; transition: opacity .45s var(--ease-out), transform .6s var(--ease-out), visibility 0s .45s; }
+    .is-breakdown .breakdown-copy { opacity: 1; visibility: visible; transform: translateY(-42%); transition-delay: 0s; }
+    .breakdown-copy .eyebrow { margin-bottom: 20px; }
+    .breakdown-copy h2 { margin: 0 0 17px; font-size: clamp(34px, 3.9vw, 54px); }
+    .breakdown-copy p { margin: 0; max-width: 340px; color: var(--ink-3); line-height: 1.7; font-size: 15px; text-wrap: pretty; }
+
+    .model-caption { position: absolute; z-index: 3; right: var(--gutter); bottom: 52px; display: flex; align-items: center; gap: 16px; color: var(--ink-4); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .model-caption strong { color: var(--ink-2); font-weight: 600; }
+    .caption-line { width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+    .scroll-cue { position: absolute; z-index: 4; left: var(--gutter); bottom: 42px; display: flex; align-items: center; gap: 13px; color: var(--ink-4); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; transition: opacity .35s ease; }
+    .scroll-cue .mouse { width: 18px; height: 28px; border: 1px solid rgb(var(--frost-rgb) / .45); border-radius: 12px; position: relative; }
+    .scroll-cue .mouse::after { content: ""; position: absolute; top: 5px; left: 7px; width: 2px; height: 5px; background: var(--accent); border-radius: 2px; animation: wheel 1.6s ease infinite; }
+    .scroll-cue:hover .mouse::after { animation-play-state: paused; }
+    .is-exploding .scroll-cue { opacity: 0; }
+    .is-exploding .scroll-cue .mouse::after { animation-play-state: paused; }
+    @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
+    .scroll-meter { position: absolute; z-index: 4; left: 24px; top: 50%; transform: translateY(-50%); height: 140px; width: 1px; background: rgb(var(--frost-rgb) / .15); }
+    .scroll-meter span { display: block; height: 100%; width: 2px; margin-left: -.5px; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+
+
+    /* Mobile horizontal-scroll guard.
+       Safari/WebKit can still expose visual overflow from transformed layers and
+       the specular canvases even when overflow-x: clip is set on html/body. */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      overscroll-behavior-x: none;
+    }
+    body { position: relative; }
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip !important; }
+    }
+    @media (max-width: 720px) {
+      .visual-story, .visual-sticky, main, .section, .wrap {
+        max-width: 100%;
+      }
+      .specular-edge {
+        /* Keep the decorative rim from becoming a horizontal scroll target. */
+        touch-action: pan-y;
+      }
+    }
+
+    /* Sections */
+    .section { position: relative; padding: 130px 0; }
+    .section-tight { padding-top: 105px; }
+    .section-light { background: var(--paper); color: var(--paper-ink); }
+    .section-light .muted { color: var(--paper-ink-2); }
+    .section-light .eyebrow { color: var(--paper-accent); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 58px; }
+    .section-head h2 { margin: 17px 0 0; font-size: clamp(40px, 5vw, 68px); max-width: 720px; }
+    .section-head p { max-width: 330px; margin: 0 0 7px; color: var(--muted); font-size: 14px; line-height: 1.7; text-wrap: pretty; }
+    .section-light .section-head p { color: var(--paper-ink-2); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .service-card { min-height: 280px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgb(var(--white-rgb) / .045), rgb(var(--white-rgb) / .012)); position: relative; overflow: hidden; transition: transform .35s var(--ease-out), border-color .35s ease; }
+    .service-card:hover { transform: translateY(-6px); border-color: rgb(var(--accent-rgb) / .4); background: linear-gradient(145deg, rgb(var(--accent-rgb) / .09), rgb(var(--white-rgb) / .015)); }
+    .service-icon { width: 44px; height: 44px; border: 1px solid rgb(var(--accent-rgb) / .33); border-radius: 13px; display: grid; place-items: center; color: var(--accent); margin-bottom: 35px; }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service-card h3 { margin: 0 0 11px; font: 600 21px/1.2 var(--font-display); letter-spacing: -.02em; }
+    .service-card p { margin: 0; max-width: 300px; color: var(--ink-3); font-size: 14px; line-height: 1.65; }
+    .card-index { position: absolute; top: 26px; right: 27px; color: var(--ink-4); font: 500 11px var(--font-display); letter-spacing: .04em; }
+    .service-card::after { content: ""; position: absolute; width: 120px; height: 120px; right: -60px; bottom: -60px; border: 1px solid rgb(var(--accent-rgb) / .1); border-radius: 50%; box-shadow: 0 0 0 16px rgb(var(--accent-rgb) / .018), 0 0 0 32px rgb(var(--accent-rgb) / .012); }
+
+    .feature-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 90px; align-items: center; }
+    .feature-copy h2 { margin: 18px 0 25px; font-size: clamp(40px, 4.8vw, 64px); }
+    .feature-copy > p { max-width: 410px; color: var(--ink-3); font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+    .feature-list { margin-top: 38px; border-top: 1px solid var(--line); }
+    .feature-row { display: flex; gap: 17px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .feature-row b { min-width: 22px; color: var(--accent); font: 500 13px var(--font-display); padding-top: 2px; }
+    .feature-row span { color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+    .feature-visual { position: relative; min-height: 470px; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: radial-gradient(ellipse at 55% 40%, var(--panel-lit), var(--panel-mid) 59%, var(--panel-deep) 100%); }
+    .feature-visual::before, .feature-visual::after { content: ""; position: absolute; border: 1px solid rgb(var(--accent-rgb) / .14); border-radius: 50%; width: 440px; height: 440px; left: 50%; top: 53%; transform: translate(-50%, -50%); }
+    .feature-visual::after { width: 330px; height: 330px; border-style: dashed; opacity: .65; }
+    /* Схема запускается один раз вместе с появлением блока, не зависит от прокрутки. */
+    .feature-radar { transform-box: view-box; transform-origin: 300px 250px; }
+    .feature-check { stroke-dasharray: 64; stroke-dashoffset: 64; }
+    .feature-visual.visible .feature-radar { animation: feature-radar-spin 1.35s cubic-bezier(.18,.72,.24,1) both; }
+    .feature-visual.visible .feature-check { animation: feature-check-draw .48s ease-out .82s forwards; }
+    @keyframes feature-radar-spin { from { transform: rotate(0deg); } to { transform: rotate(1080deg); } }
+    @keyframes feature-check-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .feature-visual.visible .feature-radar, .feature-visual.visible .feature-check { animation: none; }
+      .feature-check { stroke-dashoffset: 0; }
+    }
+    .visual-orbit { position: absolute; z-index: 1; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .visual-orbit.one { left: 22%; top: 28%; }
+    .visual-orbit.two { right: 19%; top: 62%; width: 6px; height: 6px; background: var(--accent-2); }
+    .feature-stat { position: absolute; z-index: 2; padding: 17px 18px; border: 1px solid rgb(var(--frost-rgb) / .15); border-radius: 14px; background: rgb(var(--shade-2-rgb) / .8); }
+    .feature-stat strong { display: block; font-variant-numeric: tabular-nums; font: 600 30px/1.1 var(--font-display); letter-spacing: -.03em; color: var(--accent); }
+    .feature-stat small { display: block; margin-top: 4px; color: var(--ink-3); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .feature-stat.a { top: 15%; left: 9%; }
+    .feature-stat.b { bottom: 14%; right: 8%; }
+    .feature-visual-label { position: absolute; left: 50%; bottom: 27px; transform: translateX(-50%); white-space: nowrap; color: var(--ink-4); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+    .feature-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .38; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--paper-line); }
+    .step { padding: 27px 25px 0 0; min-height: 220px; border-right: 1px solid var(--paper-line); }
+    .step:not(:first-child) { padding-left: 25px; }
+    .step:last-child { border-right: 0; }
+    .step-num { display: block; color: var(--paper-accent); font: 500 13px var(--font-display); margin-bottom: 48px; }
+    .step h3 { margin: 0 0 11px; font: 600 20px/1.2 var(--font-display); letter-spacing: -.02em; }
+    .step p { margin: 0; max-width: 240px; color: var(--paper-ink-2); font-size: 14px; line-height: 1.65; }
+
+    .equipment-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+    .equipment-top h2 { margin: 17px 0 0; font-size: clamp(40px, 4.8vw, 64px); }
+    .equipment-top p { max-width: 350px; margin: 0 0 5px; color: var(--ink-3); font-size: 14px; line-height: 1.7; text-wrap: pretty; }
+    .equipment-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 23px; }
+    .equipment-tab { min-height: 44px; border: 1px solid rgb(var(--frost-rgb) / .15); border-radius: 99px; background: transparent; color: var(--ink-3); padding: 0 18px; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+    .equipment-tab.active, .equipment-tab:hover { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+    .equipment-panel { min-height: 205px; padding: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(120deg, rgb(var(--white-rgb) / .04), rgb(var(--white-rgb) / .012)); }
+    .equipment-panel h3 { margin: 0 0 12px; font: 600 24px/1.2 var(--font-display); letter-spacing: -.02em; }
+    .equipment-panel p { margin: 0; color: var(--ink-3); font-size: 14px; line-height: 1.7; max-width: 490px; }
+    .equipment-tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+    .equipment-tags span { border: 1px solid rgb(var(--accent-rgb) / .2); border-radius: 99px; color: var(--ink-2); padding: 9px 13px; font-size: 12px; }
+    .equipment-panel.is-swapping > * { animation: swap .4s var(--ease-out); }
+    @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+    .mobile-note { display: none; }
+
+    .contact-section { padding: 120px 0 75px; background: radial-gradient(ellipse at 80% 10%, rgb(var(--tint-c-rgb) / .16), transparent 30%), var(--night); }
+    .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 90px; align-items: start; }
+    .contact-copy h2 { margin: 17px 0 23px; font-size: clamp(44px, 5.6vw, 76px); }
+    .contact-copy > p { color: var(--ink-3); max-width: 420px; font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+    .contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 48px; }
+    .contact-detail small { display: block; color: var(--ink-4); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 9px; }
+    .contact-detail strong { font-size: 14px; font-weight: 600; }
+    .contact-detail a[href^="tel"] { white-space: nowrap; }
+    .contact-detail a[href^="mailto"] { overflow-wrap: anywhere; }
+    .contact-form { padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: rgb(var(--white-rgb) / .035); }
+    .form-head { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-bottom: 25px; }
+    .form-head h3 { margin: 0; font: 600 22px/1.2 var(--font-display); letter-spacing: -.02em; }
+    .form-head span { color: var(--accent); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; color: var(--ink-3); font-size: 12px; margin-bottom: 8px; }
+    .field input, .field textarea { width: 100%; border: 1px solid rgb(var(--frost-rgb) / .4); border-radius: 10px; padding: 13px 14px; background: rgb(var(--field-rgb) / .38); color: var(--ink); font-size: 14px; transition: border-color .2s ease, background-color .2s ease; }
+    .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: rgb(var(--accent-rgb) / .65); background: rgb(var(--field-rgb) / .6); }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 4px; }
+    .form-note { margin: 13px 0 0; color: var(--ink-4); font-size: 12px; line-height: 1.6; }
+    .form-status { min-height: 18px; margin: 12px 0 0; color: var(--accent); font-size: 13px; }
+    .footer { margin-top: 95px; padding-top: 23px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--ink-4); font-size: 12px; }
+    .footer strong { color: var(--ink-2); font-family: var(--font-display); letter-spacing: -.01em; }
+
+    /* Reveal once. Content is visible by default; it is only hidden when scripting is on (html.js). */
+    .js .reveal:not(.visible) { opacity: 0; }
+    .reveal.visible { animation: rise .75s var(--ease-out) var(--d, 0s) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+    /* Custom scrollbar, desktop with a mouse only. The page still scrolls natively. */
+    .cscroll { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 24px; z-index: 60; }
+    .cscroll-track, .cscroll-thumb { position: absolute; right: 9px; width: 4px; border-radius: 4px; transform-origin: right center; transition: transform .25s var(--ease-out), background-color .2s ease; }
+    .cscroll-track { top: 14px; bottom: 14px; background: rgb(var(--thumb-rgb) / .22); }
+    .cscroll-thumb { top: 14px; height: 60px; background: var(--thumb); box-shadow: 0 0 0 1px rgb(var(--white-rgb) / .1); }
+    .cscroll:hover .cscroll-track, .cscroll:hover .cscroll-thumb, .is-dragging-scroll .cscroll-track, .is-dragging-scroll .cscroll-thumb { transform: scaleX(1.75); }
+    .cscroll:hover .cscroll-thumb, .is-dragging-scroll .cscroll-thumb { background: var(--thumb-active); }
+    @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+      html.has-cscroll { scrollbar-width: none; }
+      html.has-cscroll::-webkit-scrollbar { display: none; }
+      html.has-cscroll .cscroll { display: block; }
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links { gap: 16px; }
+      .nav-links a:nth-child(3) { display: none; }
+      .hero-copy { width: 46vw; }
+      .feature-layout, .contact-layout { gap: 45px; }
+      .contact-details { grid-template-columns: 1fr; }
+    }
+    /* Stacked stage: model on top, text below. JS reads the same condition, so text and model never disagree. */
+    @media (max-aspect-ratio: 21/20), (max-width: 720px) {
+      .visual-sticky::before { background: linear-gradient(180deg, rgb(var(--shade-rgb) / .5), rgb(var(--shade-rgb) / .02) 22%, rgb(var(--shade-rgb) / .05) 45%, rgb(var(--shade-rgb) / .7)); }
+      .stage-grid { opacity: .1; background-size: 48px 48px; }
+      .hero-copy { left: var(--gutter); right: var(--gutter); top: auto; bottom: 88px; width: auto; transform: none; }
+      .webgl-fallback { top: 90px; bottom: auto; left: var(--gutter); right: var(--gutter); }
+      .is-exploding .hero-copy { transform: translateY(-14px); }
+      .hero-copy h1 { font-size: clamp(44px, 13vw, 76px); max-width: none; }
+      .hero-copy p { margin: 16px 0 20px; max-width: 460px; font-size: clamp(14px, 2.4vw, 17px); line-height: 1.6; }
+      .hero-note { margin-top: 22px; }
+      .model-caption { display: none; }
+      .breakdown-copy { left: var(--gutter); right: var(--gutter); top: auto; bottom: 48px; width: auto; transform: translateY(14px); }
+      .is-breakdown .breakdown-copy { transform: none; }
+      .breakdown-copy h2 { font-size: clamp(34px, 8vw, 54px); margin-bottom: 10px; }
+      .breakdown-copy p { max-width: 440px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(calc(100% - 38px), var(--max)); }
+      .site-header { padding: 17px 0; }
+      .nav-links, .nav-phone { display: none; }
+      .nav-contact { gap: 0; }
+      .visual-story { height: 250svh; min-height: 1650px; }
+      .visual-sticky { min-height: 600px; }
+      .hero-copy, .breakdown-copy { left: 20px; right: 20px; }
+      .hero-copy { bottom: 68px; }
+      .breakdown-copy { bottom: 30px; }
+      .hero-copy .eyebrow { margin-bottom: 14px; }
+      .hero-copy p { margin: 14px 0 18px; max-width: 340px; font-size: 14px; line-height: 1.55; }
+      .hero-actions .btn { min-height: 46px; padding: 0 17px; font-size: 13px; }
+      .hero-note { margin-top: 16px; font-size: 11px; }
+      .scroll-cue { left: 20px; bottom: 25px; font-size: 11px; }
+      .breakdown-copy h2 { font-size: 34px; margin-bottom: 8px; }
+      .breakdown-copy p { max-width: 320px; font-size: 13px; }
+      .breakdown-copy .eyebrow { margin-bottom: 10px; }
+      .scroll-meter { left: 8px; height: 90px; }
+      .section { padding: 82px 0; }
+      .section-tight { padding-top: 70px; }
+      .section-head { display: block; margin-bottom: 35px; }
+      .section-head h2 { font-size: clamp(32px, 9.4vw, 42px); }
+      .section-head p { margin-top: 18px; max-width: none; }
+      .services-grid { grid-template-columns: 1fr; gap: 9px; }
+      .service-card { min-height: 220px; padding: 23px; }
+      .service-icon { margin-bottom: 22px; }
+      .feature-layout, .contact-layout { grid-template-columns: 1fr; gap: 35px; }
+      .feature-copy h2 { font-size: clamp(34px, 10vw, 44px); }
+      .feature-visual { min-height: 330px; }
+      .feature-stat strong { font-size: 24px; }
+      .feature-stat.a { top: 10%; left: 5%; }
+      .feature-stat.b { bottom: 12%; right: 5%; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step { min-height: 185px; padding: 20px 14px 15px 0; }
+      .step:not(:first-child) { padding-left: 0; }
+      .step:nth-child(even) { padding-left: 16px; border-right: 0; }
+      .step:nth-child(n + 3) { border-top: 1px solid var(--paper-line); }
+      .step-num { margin-bottom: 30px; }
+      .equipment-top { display: block; }
+      .equipment-top h2 { font-size: clamp(32px, 9.4vw, 42px); }
+      .equipment-top p { margin-top: 18px; max-width: none; }
+      .equipment-panel { grid-template-columns: 1fr; gap: 24px; padding: 22px; }
+      .contact-section { padding: 85px 0 35px; }
+      .contact-copy h2 { font-size: clamp(36px, 11vw, 48px); }
+      .contact-details { margin-top: 32px; gap: 20px; }
+      .contact-form { padding: 21px; }
+      .field input, .field textarea { font-size: 16px; }
+      .footer { margin-top: 58px; display: block; line-height: 2; }
+      .mobile-note { display: block; margin-top: 10px; color: var(--ink-4); font-size: 11px; }
+    }
+    @media (max-width: 420px) {
+      .contact-details { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) and (max-height: 700px) {
+      .hero-note { display: none; }
+      .hero-copy h1 { font-size: clamp(40px, 11.5vw, 54px); }
+      .hero-copy p { margin: 10px 0 14px; }
+    }
+    @media (max-width: 380px) {
+      .nav { gap: 12px; }
+      .brand { font-size: 17px; }
+      .nav-cta { padding: 0 14px; }
+      .nav-cta span { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step:nth-child(even) { min-height: 0; padding: 20px 0 18px; border-right: 0; }
+      .step:nth-child(n + 2) { border-top: 1px solid var(--paper-line); }
+      .step-num { margin-bottom: 18px; }
+      .step p { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal:not(.visible) { opacity: 1; }
+      .tlink:hover .tl, .tlink:focus-visible .tl { transform: none; }
+    }
+  </style>
+</head>
+<body>
+    <div class="cscroll" id="cscroll" aria-hidden="true"><div class="cscroll-track"></div><div class="cscroll-thumb"></div></div>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand tlink" href="#top" aria-label="PRINTLAB — на главную"><span class="brand-mark" aria-hidden="true"></span><span class="tl">PRINTLAB</span></a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="tlink" href="#services"><span class="tl">Услуги</span></a><a class="tlink" href="#approach"><span class="tl">Подход</span></a><a class="tlink" href="#equipment"><span class="tl">Техника</span></a><a class="tlink" href="#contacts"><span class="tl">Контакты</span></a>
+        </nav>
+        <div class="nav-contact"><a class="nav-phone tlink" href="tel:+78005553535"><span class="tl">8 800 555 35 35</span></a><a class="btn btn-primary nav-cta" href="#contacts">Оставить заявку <span>↗</span></a></div>
+      </div>
+    </header>
+
+  <main>
+      <section class="visual-story" id="top" aria-label="3D-презентация принтера">
+        <div class="visual-sticky" id="visualStage">
+          <canvas id="printerCanvas" role="img" aria-label="Трёхмерная модель лазерного принтера: при прокрутке страницы она разбирается на узлы"></canvas>
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="hero-copy" id="heroCopy">
+            <div class="eyebrow">Сервис печатной техники</div>
+            <h1 class="display">Печать.<br><em>Без пауз.</em></h1>
+            <p>Профессионально возвращаем принтерам точность, скорость и ресурс. Диагностика, ремонт узлов и обслуживание техники — с инженерной точностью.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="#contacts">Заказать ремонт <span>↗</span></a><a class="btn btn-ghost" href="#services">Наши услуги</a></div>
+            <div class="hero-note"><i aria-hidden="true"></i> Инженерный подход к каждой детали</div>
+          </div>
+          <div class="breakdown-copy" id="breakdownCopy">
+            <div class="eyebrow">Внутри технологии</div>
+            <h2 class="display">Каждая деталь<br>имеет значение.</h2>
+            <p>Листайте дальше: устройство разбирается на узлы, и становится видно, как система печати устроена изнутри.</p>
+          </div>
+          <div class="scroll-meter" aria-hidden="true"><span id="scrollMeterFill"></span></div>
+          <div class="scroll-cue" id="scrollCue"><span class="mouse" aria-hidden="true"></span> Листайте, чтобы разобрать устройство</div>
+          <div class="model-caption"><span class="caption-line" aria-hidden="true"></span><strong>PL-4400 / LASER MFP</strong><span>3D MODEL</span></div>
+        </div>
+      </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Что мы делаем</div><h2 class="display">Техника работает.<br><span class="accent">Вы занимаетесь делом.</span></h2></div>
+          <p>От точечной диагностики до восстановления сложных печатных узлов. Работаем с офисной и профессиональной техникой.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><span class="card-index">01 / DIAGNOSTICS</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></svg></div><h3>Диагностика и настройка</h3><p>Находим причину неисправности, проверяем ресурс узлов и восстанавливаем корректную работу устройства.</p></article>
+          <article class="service-card reveal"><span class="card-index">02 / REPAIR</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m14 6 4-4 4 4-4 4M13 7 4 16l4 4 9-9M4 20l-2 2"/></svg></div><h3>Ремонт механизмов</h3><p>Восстанавливаем подачу бумаги, узел закрепления, привод, электронику и другие критически важные компоненты.</p></article>
+          <article class="service-card reveal"><span class="card-index">03 / CARE</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4.2"/></svg></div><h3>Профилактика и сервис</h3><p>Чистим оптические и механические элементы, смазываем узлы, меняем расходники и предупреждаем повторные сбои.</p></article>
+          <article class="service-card reveal"><span class="card-index">04 / QUALITY</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-2.8 7.7-7 10-4.2-2.3-7-5.4-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><h3>Качество печати</h3><p>Устраняем полосы, фон, смазывание и дефекты изображения. Настраиваем плотность и равномерность печати.</p></article>
+          <article class="service-card reveal"><span class="card-index">05 / SUPPLY</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Картриджи и расходники</h3><p>Замена и восстановление картриджей, фотобарабанов и роликов. Подбор совместимых расходных материалов.</p></article>
+          <article class="service-card reveal"><span class="card-index">06 / ON-SITE</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/><path d="M8 10h8"/></svg></div><h3>Выезд инженера</h3><p>Обслуживание на площадке клиента, аудит парка устройств и рекомендации по снижению затрат на печать.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="approach">
+      <div class="wrap feature-layout">
+        <div class="feature-copy reveal"><div class="eyebrow">Сервис нового уровня</div><h2 class="display">Точность<br>в каждом<br><span class="accent">движении.</span></h2><p>Мы смотрим на принтер как на систему взаимосвязанных узлов. Поэтому не просто устраняем симптом, а ищем первопричину и проверяем результат под нагрузкой.</p>
+          <div class="feature-list"><div class="feature-row"><b>01</b><span>Инженерная диагностика с проверкой ключевых узлов и электронных цепей.</span></div><div class="feature-row"><b>02</b><span>Согласование работ и стоимости до начала ремонта — без неожиданных пунктов.</span></div><div class="feature-row"><b>03</b><span>Контрольная печать и проверка устройства после каждого вмешательства.</span></div></div>
+        </div>
+        <div class="feature-visual reveal">
+          <span class="visual-orbit one"></span><span class="visual-orbit two"></span>
+          <svg viewBox="0 0 600 500" fill="none" aria-hidden="true"><g class="feature-radar"><path d="M300 75v350M90 250h420M150 100l300 300M450 100 150 400" stroke="#9ce8dc" stroke-width=".7" stroke-dasharray="3 7"/><circle cx="300" cy="250" r="112" stroke="#9ce8dc" stroke-width="1.2"/><circle cx="300" cy="250" r="76" stroke="#9ce8dc"/><circle cx="300" cy="250" r="28" fill="#9ce8dc" fill-opacity=".14" stroke="#9ce8dc"/><path d="M300 138v-38m0 300v-38M188 250h-38m300 0h-38" stroke="#9ce8dc" stroke-width="2"/></g><path class="feature-check" d="m282 250 12 12 26-28" stroke="#9ce8dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="feature-stat a"><strong><span data-count="360">360</span>°</strong><small>Проверка узлов</small></div><div class="feature-stat b"><strong><span data-count="1" data-dec="1">1</span>:1</strong><small>Контроль качества</small></div><div class="feature-visual-label">ENGINEERED TO PERFORM</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="process">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Прозрачный процесс</div><h2 class="display">От проблемы<br>к результату.</h2></div><p>Понятные этапы, согласованные решения и контроль после ремонта. Вы всегда знаете, что происходит с вашей техникой.</p></div>
+        <div class="steps"><article class="step reveal"><span class="step-num"><span data-count="1" data-pad="2">01</span> / CONTACT</span><h3>Заявка</h3><p>Вы описываете проблему, модель устройства и удобный способ связи.</p></article><article class="step reveal"><span class="step-num"><span data-count="2" data-pad="2">02</span> / INSPECT</span><h3>Диагностика</h3><p>Инженер проводит проверку и определяет причину неисправности.</p></article><article class="step reveal"><span class="step-num"><span data-count="3" data-pad="2">03</span> / APPROVE</span><h3>Согласование</h3><p>Объясняем объём работ, сроки и стоимость до начала ремонта.</p></article><article class="step reveal"><span class="step-num"><span data-count="4" data-pad="2">04</span> / RESULT</span><h3>Готово</h3><p>Ремонтируем, тестируем печать и передаём рекомендации по эксплуатации.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="equipment">
+      <div class="wrap">
+        <div class="equipment-top reveal"><div><div class="eyebrow">Поддерживаем парк техники</div><h2 class="display">Знаем устройство<br>вашей печати.</h2></div><p>Обслуживаем распространённые офисные платформы, персональные принтеры и многофункциональные устройства.</p></div>
+        <div class="equipment-tabs reveal" role="tablist" aria-label="Типы обслуживаемой техники">
+          <button class="equipment-tab active" role="tab" aria-selected="true" data-type="laser">Лазерные</button><button class="equipment-tab" role="tab" aria-selected="false" data-type="mfp">МФУ</button><button class="equipment-tab" role="tab" aria-selected="false" data-type="ink">Струйные</button><button class="equipment-tab" role="tab" aria-selected="false" data-type="wide">Широкоформатные</button><button class="equipment-tab" role="tab" aria-selected="false" data-type="office">Офисные системы</button>
+        </div>
+        <div class="equipment-panel reveal" id="equipmentPanel" role="tabpanel"><div><h3 id="equipmentTitle">Лазерные принтеры</h3><p id="equipmentDescription">Монохромные и цветные устройства для стабильной ежедневной печати. Диагностика термоузла, приводов, подачи бумаги, картриджной системы и электронных модулей.</p></div><div class="equipment-tags" id="equipmentTags"><span>HP LaserJet</span><span>Canon i-SENSYS</span><span>Brother HL</span><span>Kyocera ECOSYS</span><span>Xerox VersaLink</span><span>Ricoh P</span></div></div>
+        <p class="mobile-note">Наличие запчастей и возможность ремонта конкретной модели уточняются при диагностике.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="wrap">
+        <div class="contact-layout">
+          <div class="contact-copy reveal"><div class="eyebrow">Начнём с диагностики</div><h2 class="display">Вернём<br>ритм вашей<br><span class="accent">работе.</span></h2><p>Расскажите, что случилось с принтером. Поможем определить следующий шаг и организовать обслуживание.</p>
+            <div class="contact-details"><div class="contact-detail"><small>Телефон сервиса</small><strong><a class="tlink" href="tel:+78005553535"><span class="tl">8 800 555 35 35</span></a></strong></div><div class="contact-detail"><small>Электронная почта</small><strong><a class="tlink" href="mailto:service@printlab.example"><span class="tl">service@printlab.example</span></a></strong></div><div class="contact-detail"><small>Режим работы</small><strong>Пн–Пт · <span data-clock="09:00">09:00</span>–<span data-clock="18:00">18:00</span></strong></div><div class="contact-detail"><small>Формат обслуживания</small><strong>В сервисе и на выезде</strong></div></div>
+          </div>
+          <form class="contact-form reveal" id="repairForm">
+            <div class="form-head"><h3>Заявка на ремонт</h3><span>Ответим по делу</span></div>
+            <div class="field"><label for="clientName">Ваше имя</label><input id="clientName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required /></div>
+            <div class="field"><label for="clientContact">Телефон или e-mail</label><input id="clientContact" name="contact" autocomplete="email" placeholder="Для обратной связи" required /></div>
+            <div class="field"><label for="deviceModel">Модель устройства</label><input id="deviceModel" name="model" placeholder="Например, HP LaserJet Pro M404" /></div>
+            <div class="field"><label for="problem">Что случилось?</label><textarea id="problem" name="problem" placeholder="Опишите неисправность или задачу"></textarea></div>
+            <button type="submit" class="btn btn-primary form-submit">Отправить заявку <span>↗</span></button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку данных для ответа на обращение.</p><p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+        <footer class="footer"><div><strong>PRINTLAB</strong> · Сервис печатной техники</div><div>© <span id="yearNow"></span> PRINTLAB. Точность в каждой детали.</div><div><a class="tlink" href="#top"><span class="tl">Наверх ↑</span></a></div></footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Page behaviour. It runs on its own, so the site keeps working even if the 3D module cannot load. */
+    (function () {
+      const root = document.documentElement;
+      let counters = [];
+      try {
+        const $ = (selector, scope) => (scope || document).querySelector(selector);
+        const $$ = (selector, scope) => Array.from((scope || document).querySelectorAll(selector));
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canvas = $('#printerCanvas');
+        const stage = $('#visualStage');
+
+        /* 1. Blocks appear once as they scroll into view; cards in a group enter one after another. */
+        $$('.services-grid .service-card').forEach((el, i) => el.style.setProperty('--d', (i % 3) * 0.08 + 's'));
+        $$('.steps .step').forEach((el, i) => el.style.setProperty('--d', Math.min(i, 3) * 0.08 + 's'));
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+        $$('.reveal').forEach((el) => revealObserver.observe(el));
+
+        /* 2. Numbers count up to their real value once, when they come into view. The markup holds the final value. */
+        counters = $$('[data-count], [data-clock]');
+        counters.forEach((el) => { el.dataset.final = el.textContent; });
+        const pad = (n, size) => String(n).padStart(size, '0');
+        function paint(el, t) {
+          if (el.dataset.clock) {
+            const [h, m] = el.dataset.clock.split(':').map(Number);
+            const total = Math.round((h * 60 + m) * t);
+            el.textContent = pad(Math.floor(total / 60), 2) + ':' + pad(total % 60, 2);
+          } else {
+            const value = Number(el.dataset.count) * t;
+            el.textContent = el.dataset.pad ? pad(Math.round(value), Number(el.dataset.pad)) : value.toFixed(Number(el.dataset.dec) || 0);
+          }
+        }
+        function runCounter(el, delay) {
+          const duration = el.dataset.clock ? 1200 : 1500;
+          let start = 0;
+          function step(now) {
+            if (!start) start = now;
+            const p = Math.min(1, (now - start) / duration);
+            if (p < 1) { paint(el, 1 - Math.pow(1 - p, 4)); requestAnimationFrame(step); } else { el.textContent = el.dataset.final; }
+          }
+          setTimeout(() => requestAnimationFrame(step), delay);
+        }
+        if (!reduce) {
+          counters.forEach((el) => paint(el, 0));
+          const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              countObserver.unobserve(entry.target);
+              const group = entry.target.closest('.steps, .contact-details, .feature-visual');
+              const index = group ? $$('[data-count], [data-clock]', group).indexOf(entry.target) : 0;
+              runCounter(entry.target, Math.max(0, index) * 140);
+            });
+          }, { threshold: 0.6 });
+          counters.forEach((el) => countObserver.observe(el));
+        }
+
+        /* 3. The slow ring in the "approach" visual only turns while it is on screen. */
+        const live = $('.feature-visual');
+        if (live) new IntersectionObserver(([entry]) => live.classList.toggle('is-live', entry.isIntersecting), { threshold: 0.1 }).observe(live);
+
+        /* 4. Equipment tabs. */
+        const equipmentData = {
+          laser:{title:'Лазерные принтеры',description:'Монохромные и цветные устройства для стабильной ежедневной печати. Диагностика термоузла, приводов, подачи бумаги, картриджной системы и электронных модулей.',tags:['HP LaserJet','Canon i-SENSYS','Brother HL','Kyocera ECOSYS','Xerox VersaLink','Ricoh P']},
+          mfp:{title:'Многофункциональные устройства',description:'Принтер, сканер и копир в одном корпусе. Обслуживаем тракт печати, автоподатчик оригиналов, сканирующую оптику, сенсорные панели и сетевые интерфейсы.',tags:['HP LaserJet MFP','Canon imageRUNNER','Brother MFC','Kyocera TASKalfa','Xerox WorkCentre','Ricoh IM']},
+          ink:{title:'Струйные принтеры',description:'Восстанавливаем подачу чернил, печатающие головки, парковочные станции, энкодеры и системы непрерывной подачи чернил.',tags:['Epson EcoTank','Canon PIXMA','HP Smart Tank','Brother InkBenefit','Epson WorkForce','Canon MAXIFY']},
+          wide:{title:'Широкоформатные системы',description:'Точная диагностика широкоформатной печати, кареток, направляющих, систем подачи носителя и цветовых профилей.',tags:['Epson SureColor','HP DesignJet','Canon imagePROGRAF','Roland','Mimaki','Mutoh']},
+          office:{title:'Офисные печатные системы',description:'Сервисируем рабочие группы и корпоративные парки: от персональных устройств до производительных сетевых систем печати.',tags:['Xerox AltaLink','Ricoh IM C','Konica Minolta bizhub','Kyocera TASKalfa','Canon imageRUNNER ADVANCE','HP Managed']}
+        };
+        const panel = $('#equipmentPanel');
+        $$('.equipment-tab').forEach((tab) => tab.addEventListener('click', () => {
+          $$('.equipment-tab').forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+          const data = equipmentData[tab.dataset.type];
+          $('#equipmentTitle').textContent = data.title;
+          $('#equipmentDescription').textContent = data.description;
+          $('#equipmentTags').replaceChildren(...data.tags.map((name) => { const span = document.createElement('span'); span.textContent = name; return span; }));
+          panel.classList.remove('is-swapping'); void panel.offsetWidth; panel.classList.add('is-swapping');
+        }));
+
+        /* 5. Front-end form: validates all input and opens a prefilled email draft.
+              Replace this address with the real service mailbox before publishing. */
+        const CONTACT_EMAIL = 'service@printlab.example';
+        $('#repairForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const form = ev.currentTarget;
+          if (!form.reportValidity()) return;
+          const data = new FormData(form);
+          const subject = encodeURIComponent('Заявка на ремонт принтера — PRINTLAB');
+          const body = encodeURIComponent(`Имя: ${data.get('name')}\nКонтакт: ${data.get('contact')}\nМодель: ${data.get('model') || 'Не указана'}\nПроблема: ${data.get('problem') || 'Не указана'}`);
+          $('#formStatus').textContent = 'Открываем почтовую программу с заполненной заявкой…';
+          window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        });
+        $('#yearNow').textContent = new Date().getFullYear();
+
+        /* 6. Hand-made scrollbar for desktop with a mouse. Native scrolling stays; this only draws and drags it. */
+        (function scrollbar() {
+          const bar = $('#cscroll');
+          const thumb = bar && $('.cscroll-thumb', bar);
+          if (!bar || !thumb) return;
+          const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+          const PAD = 14; // same inset as the track in the CSS
+          let trackH = 1, thumbH = 48, maxScroll = 0, queued = 0, drag = null;
+          function place() {
+            queued = 0;
+            const t = maxScroll ? window.scrollY / maxScroll : 0;
+            thumb.style.translate = '0 ' + t * (trackH - thumbH) + 'px';
+          }
+          function measure() {
+            const vh = window.innerHeight, dh = root.scrollHeight;
+            maxScroll = Math.max(0, dh - vh);
+            trackH = Math.max(1, vh - PAD * 2);
+            thumbH = Math.min(trackH, Math.max(48, trackH * vh / dh));
+            thumb.style.height = thumbH + 'px';
+            root.classList.toggle('has-cscroll', fine.matches && maxScroll > 0);
+            place();
+          }
+          function scrollToThumb(top) {
+            const t = Math.min(1, Math.max(0, top / Math.max(1, trackH - thumbH)));
+            window.scrollTo({ top: t * maxScroll, behavior: 'instant' });
+          }
+          bar.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            bar.setPointerCapture(e.pointerId);
+            const rect = thumb.getBoundingClientRect();
+            const onThumb = e.clientY >= rect.top && e.clientY <= rect.bottom;
+            drag = { grab: onThumb ? e.clientY - rect.top : thumbH / 2 };
+            root.classList.add('is-dragging-scroll');
+            if (!onThumb) scrollToThumb(e.clientY - PAD - drag.grab);
+          });
+          bar.addEventListener('pointermove', (e) => { if (drag) scrollToThumb(e.clientY - PAD - drag.grab); });
+          const stop = () => { drag = null; root.classList.remove('is-dragging-scroll'); };
+          bar.addEventListener('pointerup', stop);
+          bar.addEventListener('pointercancel', stop);
+          bar.addEventListener('lostpointercapture', stop);
+          window.addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(place); }, { passive: true });
+          window.addEventListener('resize', measure);
+          if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+          fine.addEventListener('change', measure);
+          measure();
+        })();
+
+        /* 7. If the 3D module never starts (for example the CDN is blocked), say so instead of leaving a blank stage. */
+        setTimeout(() => {
+          if (canvas && stage && !canvas.dataset.state && !stage.querySelector('.webgl-fallback')) {
+            const note = document.createElement('div');
+            note.className = 'webgl-fallback';
+            note.setAttribute('role', 'status');
+            note.textContent = '3D-модель не загрузилась. Проверьте интернет-соединение и обновите страницу. Остальные разделы сайта работают.';
+            stage.append(note);
+          }
+        }, 7000);
+      } catch (error) {
+        root.classList.remove('js');
+        counters.forEach((el) => { if (el.dataset.final) el.textContent = el.dataset.final; });
+        console.error('PRINTLAB: page script', error);
+      }
+    })();
+  </script>
+
+  <!-- The three.js add-ons import the bare name "three", so the browser needs this map to know where it lives. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+    const canvas = document.getElementById('printerCanvas');
+    const stage = document.getElementById('visualStage');
+    const story = document.querySelector('.visual-story');
+    const meterFill = document.getElementById('scrollMeterFill');
+    const heroCopy = document.getElementById('heroCopy');
+    const breakdownCopy = document.getElementById('breakdownCopy');
+    const isMobile = matchMedia('(max-width: 720px)').matches;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showFallback(text) {
+      if (stage.querySelector('.webgl-fallback')) return;
+      const note = document.createElement('div');
+      note.className = 'webgl-fallback';
+      note.setAttribute('role', 'status');
+      note.textContent = text;
+      stage.append(note);
+    }
+
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(isMobile ? 2.5 : Math.min(window.devicePixelRatio || 1, 1.8));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    } catch (error) {
+      console.error('PRINTLAB: WebGL недоступен', error);
+      canvas.dataset.state = 'nowebgl';
+      showFallback('3D-модель не показана: в этом браузере недоступен WebGL. Остальные разделы сайта работают.');
+    }
+    if (renderer) start(renderer);
+
+    function start(renderer) {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b1219);
+      scene.fog = new THREE.Fog(0x0b1219, 15, 31);
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      const TARGET = new THREE.Vector3(0, 1.5, 0);
+      const VIEW_DIR = new THREE.Vector3(7.5, 4.0, 9.1).normalize();
+      let shown = -1;
+      let dirty = true;
+      const hemi = new THREE.HemisphereLight(0xc8e2ef, 0x18202a, 2.15); scene.add(hemi);
+      const keyLight = new THREE.DirectionalLight(0xfff2df, 3.4); keyLight.position.set(6, 9, 7); keyLight.castShadow = true; keyLight.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024); keyLight.shadow.camera.left=-8; keyLight.shadow.camera.right=8; keyLight.shadow.camera.top=8; keyLight.shadow.camera.bottom=-8; keyLight.shadow.bias=-.00015; scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0x74dccc, 75, 18, 2); rimLight.position.set(-5, 4, -4); scene.add(rimLight);
+      const fillLight = new THREE.PointLight(0x6b9fca, 48, 16, 2); fillLight.position.set(5, 2, 5); scene.add(fillLight);
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.MeshStandardMaterial({ color:0x0a1118, roughness:.88, metalness:.16 }));
+      floor.rotation.x = -Math.PI/2; floor.position.y = -.03; floor.receiveShadow = true; scene.add(floor);
+      const floorGrid = new THREE.GridHelper(40,40,0x243b47,0x1a2b35); floorGrid.position.y = -.018; floorGrid.material.transparent=true; floorGrid.material.opacity=.22; scene.add(floorGrid);
+
+      const mats = {
+        shell: new THREE.MeshStandardMaterial({ color:0xbfc6c9, roughness:.42, metalness:.17 }),
+        shellLight: new THREE.MeshStandardMaterial({ color:0xe0e4e3, roughness:.37, metalness:.08 }),
+        dark: new THREE.MeshStandardMaterial({ color:0x252d33, roughness:.48, metalness:.22 }),
+        black: new THREE.MeshStandardMaterial({ color:0x10161b, roughness:.3, metalness:.18 }),
+        rubber: new THREE.MeshStandardMaterial({ color:0x171d22, roughness:.8, metalness:0 }),
+        metal: new THREE.MeshStandardMaterial({ color:0x87959c, roughness:.28, metalness:.85 }),
+        steel: new THREE.MeshStandardMaterial({ color:0xc2cbd0, roughness:.22, metalness:.92 }),
+        gold: new THREE.MeshStandardMaterial({ color:0xc79a53, roughness:.32, metalness:.78 }),
+        board: new THREE.MeshStandardMaterial({ color:0x1a5449, roughness:.55, metalness:.28 }),
+        chip: new THREE.MeshStandardMaterial({ color:0x151b20, roughness:.36, metalness:.4 }),
+        cyan: new THREE.MeshStandardMaterial({ color:0x5bc8bb, roughness:.3, metalness:.22, emissive:0x0a2825 }),
+        glass: new THREE.MeshPhysicalMaterial({ color:0x18262c, roughness:.12, metalness:.2, clearcoat:.9, clearcoatRoughness:.1, transparent:true, opacity:.9 }),
+        paper: new THREE.MeshStandardMaterial({ color:0xe8ece8, roughness:.82, metalness:0 }),
+        yellow: new THREE.MeshStandardMaterial({ color:0xc78b3f, roughness:.48, metalness:.25 }),
+        blue: new THREE.MeshStandardMaterial({ color:0x4f819a, roughness:.35, metalness:.5 })
+      };
+      const parts = [];
+      const partMap = new Map();
+      const printerRoot = new THREE.Group(); scene.add(printerRoot);
+
+      function roundedBox(parent, size, material, pos, radius=.045, segments=2) {
+        const minDim = Math.min(...size);
+        const r = Math.max(.008, Math.min(radius, minDim * .22));
+        const geo = new RoundedBoxGeometry(size[0],size[1],size[2],segments,r);
+        const mesh = new THREE.Mesh(geo, material);
+        mesh.position.set(...pos); mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+      }
+      function cylinder(parent, radius, length, material, pos, axis='x', radial=24) {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,length,radial,1),material);
+        mesh.position.set(...pos);
+        if(axis==='x') mesh.rotation.z = Math.PI/2;
+        else if(axis==='z') mesh.rotation.x = Math.PI/2;
+        mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+      }
+      function addScrew(parent, x,y,z, size=.035) {
+        const s = new THREE.Mesh(new THREE.CylinderGeometry(size,size,.018,12), mats.metal);
+        s.position.set(x,y,z); s.rotation.x=Math.PI/2; parent.add(s);
+        const slit = new THREE.Mesh(new THREE.BoxGeometry(size*1.1,.003,.008), mats.black); slit.position.set(x,y,z+.012); parent.add(slit);
+      }
+      function addPart(id, title, description, category, anchor, explode, start, end, build, rot=[0,0,0], explodeRot=[0,0,0]) {
+        const group = new THREE.Group(); group.position.set(...anchor); group.rotation.set(...rot); printerRoot.add(group);
+        build(group);
+        group.traverse(o => { if(o.isMesh) { o.userData.partId=id; o.castShadow=true; o.receiveShadow=true; } });
+        const part = { id,title,description,category,group,homePos:group.position.clone(),homeRot:group.rotation.clone(),explode:new THREE.Vector3(...explode),start,end,explodeRot:new THREE.Vector3(...explodeRot),hovered:false };
+        parts.push(part); partMap.set(id,part); return part;
+      }
+      const gearDetail = !isMobile;
+      function buildGear(parent, radius, thickness, teeth, pos, material=mats.metal) {
+        const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(radius*.72,radius*.72,thickness,32),material); core.rotation.z=Math.PI/2; g.add(core);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(radius*.83,Math.max(.018,radius*.1),6,32),material); ring.rotation.y=Math.PI/2; g.add(ring);
+        const count = gearDetail ? teeth : Math.min(teeth,8);
+        for(let i=0;i<count;i++){
+          const a=i/ count*Math.PI*2;
+          const tooth=new THREE.Mesh(new THREE.BoxGeometry(thickness*.9,Math.max(.035,radius*.24),Math.max(.035,radius*.24)),material);
+          tooth.position.set(0,Math.cos(a)*radius,Math.sin(a)*radius); tooth.rotation.x=a; g.add(tooth);
+        }
+        const hub=new THREE.Mesh(new THREE.CylinderGeometry(radius*.18,radius*.18,thickness*1.1,16),mats.dark);hub.rotation.z=Math.PI/2;g.add(hub);
+        return g;
+      }
+
+      // Lower chassis and the structural foundation.
+      addPart('chassis','Несущая рама','Жёсткое основание удерживает узлы в точной геометрии и снижает вибрации при высокоскоростной печати.','Корпус и каркас',[0,.48,0],[0,-.52,0],.48,.9,g=>{
+        roundedBox(g,[4.35,.74,3.08],mats.dark,[0,0,0],.12);
+        roundedBox(g,[4.12,.12,2.82],mats.black,[0,.36,0],.04);
+        roundedBox(g,[3.9,.13,2.45],mats.metal,[0,.38,-.04],.025);
+        for(const x of [-1.82,1.82]) for(const z of [-1.18,1.18]){
+          roundedBox(g,[.38,.22,.38],mats.rubber,[x,-.4,z],.05);
+          roundedBox(g,[.26,.08,.28],mats.black,[x,-.28,z],.025);
+        }
+        for(let i=0;i<13;i++) roundedBox(g,[.035,.035,.23],mats.black,[-1.42+i*.24,.19,1.53],.012);
+        for(let i=0;i<4;i++) addScrew(g,-1.7+i*1.1,.375,1.18,.03);
+      });
+
+      // Upper structural shell and removable exterior panels.
+      addPart('topCover','Верхняя крышка корпуса','Съёмная верхняя панель защищает внутренний тракт и обеспечивает доступ к сервисным зонам.','Корпусные панели',[0,2.22,-.02],[0,1.0,-.15],.12,.62,g=>{
+        roundedBox(g,[4.27,.28,2.9],mats.shell,[0,0,0],.1);
+        roundedBox(g,[3.95,.07,2.52],mats.shellLight,[0,-.16,.02],.035);
+        roundedBox(g,[3.45,.035,.48],mats.dark,[0,-.17,1.02],.035);
+        for(let i=0;i<18;i++) roundedBox(g,[.045,.025,.22],mats.black,[-1.1+i*.13,.153,-1.05],.01);
+        addScrew(g,-1.88,.15,.98); addScrew(g,1.88,.15,.98);
+      },[0,0,0],[.12,0,0]);
+      addPart('leftPanel','Левая боковая панель','Матовая боковая облицовка закрывает силовые элементы и формирует вентиляционный канал.','Корпусные панели',[-2.15,1.38,0],[-1.65,.25,-.2],.24,.72,g=>{
+        roundedBox(g,[.16,1.55,2.83],mats.shell,[-.02,0,0],.07);
+        roundedBox(g,[.025,.55,1.1],mats.dark,[.073,-.1,-.12],.02);
+        for(let i=0;i<8;i++) roundedBox(g,[.02,.035,.58],mats.black,[.085,-.52+i*.11,-.72],.008);
+        addScrew(g,0,.62,1.2); addScrew(g,0,-.63,1.2);
+      },[0,0,0],[0,0,-.1]);
+      addPart('rightPanel','Правая боковая панель','Сервисная панель с вентиляционными прорезями и доступом к электронному отсеку.','Корпусные панели',[2.15,1.38,0],[1.68,.22,.25],.24,.72,g=>{
+        roundedBox(g,[.16,1.55,2.83],mats.shell,[-.02,0,0],.07);
+        roundedBox(g,[.025,.64,1.18],mats.dark,[-.073,-.04,-.04],.02);
+        for(let i=0;i<9;i++) roundedBox(g,[.02,.026,.64],mats.black,[-.085,-.6+i*.105,-.75],.008);
+        addScrew(g,0,.62,1.2); addScrew(g,0,-.63,1.2);
+      },[0,0,0],[0,0,.1]);
+      addPart('rearPanel','Задняя панель','Закрывает заднюю часть тракта, содержит технологические окна и разъёмы подключения.','Корпусные панели',[0,1.38,-1.53],[0,.3,-2.05],.26,.75,g=>{
+        roundedBox(g,[4.06,1.42,.14],mats.dark,[0,0,0],.055);
+        roundedBox(g,[.9,.37,.025],mats.black,[-1.25,-.27,.082],.018);
+        roundedBox(g,[.46,.18,.04],mats.metal,[1.34,.32,.09],.018);
+        for(let i=0;i<7;i++) roundedBox(g,[.035,.22,.03],mats.black,[.72+i*.09,-.34,.09],.01);
+        for(let i=0;i<13;i++) roundedBox(g,[.055,.026,.025],mats.black,[-.7+i*.12,.47,.085],.008);
+        addScrew(g,-1.85,.55,.09); addScrew(g,1.85,.55,.09);
+      },[0,0,0],[0,.08,0]);
+      addPart('frontBezel','Передняя лицевая панель','Фронтальная панель направляет лист в выходной лоток и скрывает переднюю часть механизма подачи.','Корпусные панели',[0,1.18,1.5],[0,.05,2.25],.32,.78,g=>{
+        roundedBox(g,[3.95,.92,.16],mats.shellLight,[0,0,0],.06);
+        roundedBox(g,[3.72,.1,.06],mats.dark,[0,.34,.098],.025);
+        roundedBox(g,[1.72,.045,.045],mats.black,[0,-.22,.105],.02);
+        roundedBox(g,[.82,.05,.045],mats.metal,[0,-.37,.105],.02);
+        for(let i=0;i<8;i++) roundedBox(g,[.065,.024,.016],mats.black,[-.26+i*.075,.35,.13],.006);
+        addScrew(g,-1.78,-.32,.1); addScrew(g,1.78,-.32,.1);
+      },[0,0,0],[.08,0,0]);
+
+      // Scanner bed, glass, top lid and automatic document feeder.
+      addPart('scannerBase','Сканирующий модуль','Сканирующая линейка и каретка преобразуют изображение оригинала в цифровые данные.','Сканирующая система',[0,2.38,-.02],[0,1.9,-.35],.08,.55,g=>{
+        roundedBox(g,[4.2,.17,2.9],mats.dark,[0,0,0],.06);
+        roundedBox(g,[3.88,.06,2.53],mats.black,[0,.105,.02],.02);
+        roundedBox(g,[3.62,.045,2.28],mats.glass,[0,.145,.02],.01);
+        roundedBox(g,[.13,.06,2.0],mats.metal,[-1.65,-.13,.02],.018);
+        roundedBox(g,[.13,.06,2.0],mats.metal,[1.65,-.13,.02],.018);
+        roundedBox(g,[.32,.14,.42],mats.cyan,[-1.15,-.04,-.55],.03);
+        cylinder(g,.075,.22,mats.metal,[-1.15,-.05,-.55],'x',16);
+        for(let i=0;i<6;i++) roundedBox(g,[.11,.025,.12],mats.black,[-1.3+i*.52,-.115,-1.18],.01);
+      });
+      addPart('scannerLid','Крышка сканера','Подвижная крышка прижимает оригинал к стеклу и защищает оптическую систему от внешнего света.','Сканирующая система',[0,2.64,.04],[0,2.35,.4],.12,.48,g=>{
+        roundedBox(g,[4.22,.22,2.92],mats.shellLight,[0,0,0],.12);
+        roundedBox(g,[3.9,.055,2.58],mats.dark,[0,-.14,.02],.055);
+        roundedBox(g,[3.72,.035,2.4],mats.black,[0,-.17,.02],.02);
+        for(let x of [-1.88,1.88]) cylinder(g,.045,.35,mats.metal,[x,-.18,-1.2],'x',12);
+        roundedBox(g,[.75,.035,.07],mats.metal,[1.3,-.13,1.28],.018);
+      },[0,0,0],[-.12,0,0]);
+      addPart('adf','Автоподатчик документов','Автоподатчик протягивает стопку оригиналов над стеклом для сканирования многостраничных документов.','Сканирующая система',[0,2.92,-.8],[0,2.65,-.7],.2,.64,g=>{
+        roundedBox(g,[3.48,.38,.98],mats.shell,[0,0,0],.09);
+        roundedBox(g,[3.2,.09,.75],mats.dark,[0,-.22,.04],.035);
+        roundedBox(g,[2.95,.045,.52],mats.black,[0,-.27,.04],.02);
+        roundedBox(g,[3.18,.07,.5],mats.shellLight,[0,.22,-.18],.035);
+        for(let i=0;i<5;i++) cylinder(g,.07,.42,mats.rubber,[-1.15+i*.57,-.15,.42],'x',16);
+        for(let i=0;i<4;i++) roundedBox(g,[.04,.055,.34],mats.metal,[-1.35+i*.9,.02,-.48],.012);
+      },[0,0,0],[.1,0,0]);
+
+      // Front paper path and trays.
+      addPart('outputTray','Выходной лоток','Поддерживает отпечатанные листы и задаёт корректную траекторию выхода бумаги.','Подача бумаги',[0,.88,1.66],[0,.12,2.5],.37,.8,g=>{
+        roundedBox(g,[3.52,.11,.9],mats.dark,[0,0,0],.045);
+        roundedBox(g,[3.3,.055,.72],mats.black,[0,.075,.02],.025);
+        for(let x of [-1.6,1.6]) roundedBox(g,[.14,.26,.72],mats.shell,[x,.14,-.02],.04);
+        roundedBox(g,[2.9,.035,.56],mats.paper,[0,.13,.04],.012);
+      },[-.04,0,0],[0,0,0]);
+      addPart('paperCassette','Кассета подачи бумаги','Съёмная кассета хранит запас листов и подаёт их в тракт с помощью подъёмной платформы.','Подача бумаги',[0,.18,1.8],[0,-.28,2.65],.4,.85,g=>{
+        roundedBox(g,[3.78,.42,1.08],mats.dark,[0,0,0],.065);
+        roundedBox(g,[3.48,.22,.86],mats.shellLight,[0,-.25,-.03],.035);
+        roundedBox(g,[3.1,.035,.76],mats.paper,[0,-.125,-.03],.012);
+        roundedBox(g,[.08,.17,.62],mats.metal,[-1.45,-.08,-.06],.018);
+        roundedBox(g,[.08,.17,.62],mats.metal,[1.45,-.08,-.06],.018);
+        roundedBox(g,[.46,.07,.14],mats.black,[0,-.12,.46],.025);
+        for(let i=0;i<3;i++) addScrew(g,-1.5+i*1.5,-.21,.45,.025);
+      });
+      addPart('paperGuide','Направляющие бумаги','Параллельные направляющие удерживают лист по центру и предотвращают перекос при подаче.','Подача бумаги',[0,.77,.9],[0,-.65,1.8],.44,.88,g=>{
+        for(const x of [-1.48,1.48]){
+          roundedBox(g,[.09,.12,1.45],mats.metal,[x,0,0],.025);
+          roundedBox(g,[.19,.08,.16],mats.dark,[x,.08,.48],.02);
+          roundedBox(g,[.19,.08,.16],mats.dark,[x,.08,-.48],.02);
+        }
+        roundedBox(g,[2.8,.025,.95],mats.paper,[0,.08,0],.006);
+      });
+
+      // Toner cartridge and drum assembly.
+      addPart('tonerCartridge','Картридж с тонером','Герметичный картридж дозирует тонер и передаёт порошок на фоточувствительный барабан.','Печатный узел',[0,1.47,.05],[-.7,.98,.85],.34,.76,g=>{
+        roundedBox(g,[3.25,.59,.78],mats.black,[0,0,0],.085);
+        roundedBox(g,[3.02,.36,.68],mats.dark,[0,.02,.025],.055);
+        roundedBox(g,[2.75,.08,.58],mats.yellow,[0,-.22,.02],.025);
+        roundedBox(g,[.35,.34,.83],mats.shellLight,[-1.52,0,0],.045);
+        roundedBox(g,[.35,.34,.83],mats.shellLight,[1.52,0,0],.045);
+        cylinder(g,.115,2.8,mats.metal,[0,-.23,-.03],'x',24);
+        for(let x of [-1.2,-.8,-.4,0,.4,.8,1.2]) roundedBox(g,[.13,.055,.09],mats.black,[x,.17,.4],.012);
+        roundedBox(g,[.38,.09,.14],mats.cyan,[1.43,.34,.24],.025);
+      },[0,0,0],[.08,-.08,0]);
+      addPart('drumUnit','Фотобарабан','Фоточувствительный цилиндр формирует скрытое электростатическое изображение, на которое переносится тонер.','Печатный узел',[0,1.12,-.42],[0,-1.03,-1.18],.4,.87,g=>{
+        cylinder(g,.265,3.28,mats.blue,[0,0,0],'x',40);
+        cylinder(g,.29,.12,mats.metal,[-1.65,0,0],'x',24); cylinder(g,.29,.12,mats.metal,[1.65,0,0],'x',24);
+        cylinder(g,.055,3.56,mats.steel,[0,0,0],'x',16);
+        for(let x of [-1.35,1.35]){ cylinder(g,.34,.08,mats.dark,[x,0,0],'x',32); cylinder(g,.09,.12,mats.gold,[x,0,0],'x',16); }
+        roundedBox(g,[3.5,.08,.5],mats.dark,[0,-.4,0],.025);
+        for(let i=0;i<6;i++) roundedBox(g,[.28,.045,.18],mats.metal,[-1.3+i*.52,-.47,.04],.012);
+      },[0,0,0],[0,0,.12]);
+      addPart('fuser','Узел термозакрепления','Нагревательный и прижимной валы фиксируют тонер на бумаге температурой и давлением.','Печатный узел',[0,1.2,-1.1],[0,-1.05,-2.05],.46,.9,g=>{
+        roundedBox(g,[3.65,.62,.7],mats.dark,[0,0,0],.055);
+        cylinder(g,.19,3.45,mats.steel,[0,.16,.12],'x',32);
+        cylinder(g,.22,3.45,mats.rubber,[0,-.18,.12],'x',32);
+        cylinder(g,.045,3.72,mats.metal,[0,.16,.12],'x',16);
+        for(let x of [-1.65,1.65]){ roundedBox(g,[.2,.5,.75],mats.metal,[x,0,0],.035); cylinder(g,.25,.12,mats.gold,[x,.16,.12],'x',20); }
+        roundedBox(g,[2.9,.07,.24],mats.yellow,[0,.38,-.12],.025);
+      });
+
+      // Feed rollers and paper transport elements, each as individual components.
+      addPart('pickupRoller','Ролик захвата бумаги','Подхватывает верхний лист из кассеты и передаёт его в тракт подачи.','Механика подачи',[0,.66,.82],[0,-1.25,1.45],.4,.85,g=>{
+        cylinder(g,.16,3.15,mats.metal,[0,0,0],'x',24);
+        for(let x of [-1.25,-.85,-.45,0,.45,.85,1.25]) cylinder(g,.19,.28,mats.rubber,[x,0,0],'x',24);
+        for(let x of [-1.66,1.66]) cylinder(g,.09,.12,mats.gold,[x,0,0],'x',16);
+      });
+      addPart('registrationRoller','Ролик регистрации','Синхронизирует движение листа и выравнивает его перед переносом изображения.','Механика подачи',[0,.97,.2],[0,-1.55,.55],.5,.9,g=>{
+        cylinder(g,.13,3.35,mats.metal,[0,0,0],'x',24);
+        cylinder(g,.17,2.7,mats.rubber,[0,.12,0],'x',24);
+        for(let x of [-1.45,1.45]) cylinder(g,.22,.12,mats.dark,[x,0,0],'x',20);
+        for(let x of [-1.1,1.1]) roundedBox(g,[.12,.28,.18],mats.metal,[x,-.18,.05],.025);
+      });
+      addPart('exitRollers','Выходные ролики','Выводят закреплённый отпечаток и обеспечивают стабильную скорость протяжки.','Механика подачи',[0,1.02,1.05],[0,-1.8,2.1],.54,.94,g=>{
+        cylinder(g,.12,3.1,mats.metal,[0,0,0],'x',24);
+        cylinder(g,.16,2.76,mats.rubber,[0,.2,0],'x',24);
+        for(let x of [-1.25,-.65,0,.65,1.25]) cylinder(g,.19,.15,mats.rubber,[x,-.18,0],'x',20);
+        for(let x of [-1.62,1.62]) roundedBox(g,[.18,.5,.45],mats.dark,[x,0,0],.025);
+      });
+      addPart('transferBelt','Транспортный узел','Ведущие направляющие и элементы переноса удерживают бумагу на правильной траектории.','Механика подачи',[0,.88,-.25],[0,-1.7,-.7],.55,.92,g=>{
+        roundedBox(g,[3.15,.09,.74],mats.black,[0,0,0],.025);
+        for(let x of [-1.35,1.35]) cylinder(g,.14,.12,mats.metal,[x,-.1,0],'x',20);
+        for(let i=0;i<8;i++) roundedBox(g,[.08,.035,.5],mats.metal,[-1.2+i*.34,.065,0],.012);
+        roundedBox(g,[2.65,.04,.32],mats.paper,[0,.1,.02],.01);
+      });
+
+      // Gear train: three independently moving gear groups and shafts.
+      addPart('driveGear','Приводные шестерни','Зубчатая передача синхронизирует ролики, фотобарабан и узел закрепления.','Приводной механизм',[1.48,1.05,-.8],[2.25,.42,-.8],.48,.92,g=>{
+        buildGear(g,.42,.18,18,[0,0,0],mats.metal);
+        buildGear(g,.27,.15,14,[-.56,.18,.08],mats.gold);
+        buildGear(g,.19,.14,12,[.47,.48,-.02],mats.steel);
+        buildGear(g,.14,.12,10,[-.26,-.5,-.04],mats.metal);
+        cylinder(g,.055,1.55,mats.steel,[0,.02,0],'x',16);
+        cylinder(g,.045,1.1,mats.steel,[-.2,.2,.04],'z',16);
+        for(let i=0;i<5;i++) roundedBox(g,[.13,.07,.1],[mats.dark,mats.black,mats.metal][i%3],[.58,.15-i*.12,.23],.018);
+      },[0,0,0],[.12,.16,-.1]);
+      addPart('motor','Шаговый двигатель','Электродвигатель обеспечивает точное управление скоростью и положением механических узлов.','Приводной механизм',[1.7,.58,-1.05],[2.55,-.55,-1.3],.52,.94,g=>{
+        roundedBox(g,[.7,.62,.68],mats.dark,[0,0,0],.07);
+        roundedBox(g,[.58,.48,.06],mats.metal,[0,0,.36],.035);
+        cylinder(g,.09,.5,mats.steel,[0,0,.62],'z',20);
+        for(let i=0;i<10;i++){ const a=i*Math.PI/5; const fin=roundedBox(g,[.06,.5,.025],mats.metal,[Math.cos(a)*.33,Math.sin(a)*.33,-.03],.01); fin.rotation.z=a; }
+        roundedBox(g,[.22,.12,.17],mats.black,[.22,-.25,.35],.02);
+      });
+
+      // Main controller PCB with realistic board-level details.
+      addPart('mainBoard','Главная плата управления','Контроллер координирует печать, датчики, приводные моторы и обмен данными с компьютером.','Электроника',[-1.28,1.15,-.92],[-2.25,.38,-.85],.5,.93,g=>{
+        roundedBox(g,[1.5,.075,1.58],mats.board,[0,0,0],.025);
+        for(let i=0;i<7;i++) roundedBox(g,[.045,.012,1.34],mats.gold,[-.63+i*.21,.045,0],.006);
+        roundedBox(g,[.48,.12,.5],mats.chip,[.12,.1,-.17],.035);
+        roundedBox(g,[.24,.07,.27],mats.black,[-.4,.08,.38],.02);
+        roundedBox(g,[.18,.055,.2],mats.chip,[.46,.08,.44],.015);
+        for(let i=0;i<8;i++){
+          const cap=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.09,12),i%2?mats.metal:mats.yellow);cap.position.set(-.55+(i%4)*.18,.08,-.55+Math.floor(i/4)*.18);g.add(cap);
+        }
+        for(let i=0;i<6;i++) roundedBox(g,[.1,.045,.07],mats.gold,[-.55+i*.21,.065,.66],.01);
+        roundedBox(g,[.28,.12,.17],mats.metal,[-.6,.09,-.72],.02);
+        for(let x of [-.62,.62]) for(let z of [-.65,.65]){ cylinder(g,.025,.045,mats.gold,[x,.05,z],'y',12); }
+        roundedBox(g,[.38,.1,.12],mats.black,[.48,.09,-.64],.018);
+      });
+      addPart('powerSupply','Блок питания','Преобразует входное напряжение и питает низковольтные цепи, датчики и исполнительные механизмы.','Электроника',[1.36,.55,-.95],[2.25,-.7,-1.65],.54,.94,g=>{
+        roundedBox(g,[1.25,.35,1.1],mats.metal,[0,0,0],.045);
+        roundedBox(g,[1.14,.14,.98],mats.dark,[0,.2,0],.03);
+        for(let i=0;i<8;i++) roundedBox(g,[.04,.27,.08],mats.black,[-.48+i*.13,-.02,.57],.008);
+        cylinder(g,.19,.23,mats.yellow,[-.35,.27,-.2],'y',20);
+        cylinder(g,.13,.2,mats.metal,[.25,.27,-.2],'y',20);
+        roundedBox(g,[.3,.12,.3],mats.black,[.42,.29,.28],.025);
+        for(let i=0;i<5;i++) roundedBox(g,[.05,.05,.42],mats.metal,[-.48+i*.23,-.23,-.2],.01);
+      });
+      addPart('sensorBoard','Плата датчиков','Сенсорный модуль отслеживает прохождение бумаги, положение каретки и состояние крышек.','Электроника',[-1.65,.72,.68],[-2.3,-.18,1.2],.58,.95,g=>{
+        roundedBox(g,[.72,.055,.45],mats.board,[0,0,0],.018);
+        roundedBox(g,[.18,.08,.18],mats.chip,[-.15,.055,0],.015);
+        roundedBox(g,[.12,.07,.11],mats.cyan,[.22,.055,.1],.012);
+        for(let i=0;i<5;i++) roundedBox(g,[.04,.02,.12],mats.gold,[-.29+i*.14,.04,-.15],.005);
+        roundedBox(g,[.1,.08,.14],mats.black,[.28,.05,-.12],.01);
+      });
+
+      // Metal chassis rails, shafts, electrical harness and small service parts.
+      addPart('guideRails','Металлические направляющие','Параллельные направляющие задают геометрию подачи и поддерживают внутренние печатные модули.','Металлоконструкция',[0,1.05,-.2],[0,-2.1,-.35],.6,.96,g=>{
+        for(const x of [-1.7,1.7]){
+          roundedBox(g,[.11,1.2,2.55],mats.steel,[x,0,0],.025);
+          for(let i=0;i<5;i++) roundedBox(g,[.17,.06,.12],mats.dark,[x, -.45+i*.22, .82],.015);
+        }
+        for(const z of [-1.05,.95]) roundedBox(g,[3.7,.11,.1],mats.metal,[0,.5,z],.025);
+        for(let i=0;i<4;i++) cylinder(g,.035,3.4,mats.steel,[0,-.32,-.8+i*.48],'x',12);
+      });
+      addPart('cableHarness','Кабельный жгут','Гибкий жгут связывает платы, датчики и моторы, сохраняя подвижность обслуживаемых узлов.','Электрика',[-.7,1.02,-1.25],[-1.85,.7,-1.75],.62,.96,g=>{
+        const points=[new THREE.Vector3(-.6,.15,0),new THREE.Vector3(-.3,.28,.2),new THREE.Vector3(.05,.1,.45),new THREE.Vector3(.38,-.1,.38),new THREE.Vector3(.55,-.16,.1)];
+        const curve=new THREE.CatmullRomCurve3(points);
+        const wire=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.035,8,false),mats.black);g.add(wire);
+        for(let i=0;i<4;i++){
+          const p=curve.getPoint(.18+i*.2); const connector=roundedBox(g,[.16,.12,.13],i%2?mats.yellow:mats.cyan,[p.x,p.y,p.z],.02);
+        }
+        for(let i=0;i<3;i++){ const sub=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([points[i],points[i+1],new THREE.Vector3(points[i+1].x+.12,points[i+1].y-.13,points[i+1].z+.1)]),16,.012,6,false),i===1?mats.yellow:mats.blue);g.add(sub); }
+      });
+      addPart('coolingFan','Вентиляционный модуль','Вентилятор отводит тепло из корпуса и поддерживает стабильный температурный режим электроники.','Охлаждение',[1.8,1.55,-1.2],[2.45,.9,-1.85],.64,.97,g=>{
+        cylinder(g,.39,.12,mats.dark,[0,0,0],'z',32);
+        cylinder(g,.31,.05,mats.metal,[0,0,.08],'z',32);
+        cylinder(g,.09,.1,mats.black,[0,0,.12],'z',20);
+        for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const blade=roundedBox(g,[.1,.33,.045],[mats.metal,mats.dark][i%2],[Math.cos(a)*.18,Math.sin(a)*.18,.12],.025);blade.rotation.z=a+.5;}
+        for(let x of [-.48,.48]) for(let y of [-.48,.48]) addScrew(g,x,y,.08,.025);
+      });
+      addPart('smallHardware','Крепёж и сервисные элементы','Пружины, фиксаторы, втулки и крепёж обеспечивают точную сборку и устойчивость механических узлов.','Мелкие компоненты',[0,.84,-1.3],[0,-2.1,-2.4],.68,.98,g=>{
+        for(let i=0;i<12;i++){
+          const x=-1.2+(i%4)*.8, y=-.16+Math.floor(i/4)*.17, z=(i%2)*.35-.18;
+          const screw=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.16,12),mats.metal); screw.position.set(x,y,z); screw.rotation.z=Math.PI/2;g.add(screw);
+          const washer=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,6,16),mats.gold);washer.rotation.y=Math.PI/2;washer.position.copy(screw.position);g.add(washer);
+        }
+        for(let i=0;i<4;i++){const spring=new THREE.Mesh(new THREE.TorusGeometry(.08,.018,6,24),mats.steel);spring.position.set(-.9+i*.6,.2,.5);spring.rotation.x=Math.PI/2;g.add(spring);}
+        for(let i=0;i<5;i++) roundedBox(g,[.12,.08,.1],mats.dark,[-1+i*.5,.34,-.5],.02);
+      });
+
+      // A few separate micro-parts to give the exploded view depth and scale.
+      addPart('pickupClutch','Муфта ролика захвата','Передаёт вращение на ролик подачи и помогает отделить один лист от стопки.','Мелкие компоненты',[-1.72,.66,.82],[-2.65,-.8,1.7],.7,.98,g=>{
+        cylinder(g,.13,.14,mats.gold,[0,0,0],'x',20); cylinder(g,.08,.28,mats.metal,[0,0,0],'x',16);
+        for(let i=0;i<6;i++){const a=i*Math.PI/3;roundedBox(g,[.08,.06,.09],[mats.black,mats.metal][i%2],[0,Math.cos(a)*.13,Math.sin(a)*.13],.01);}
+      });
+      addPart('laserUnit','Лазерно-оптический блок','Лазерный модуль и система зеркал формируют изображение на поверхности фотобарабана.','Оптика',[0,1.75,-1.0],[0,1.8,-2.55],.64,.97,g=>{
+        roundedBox(g,[1.1,.36,.7],mats.dark,[0,0,0],.04);
+        roundedBox(g,[.8,.12,.44],mats.black,[0,.22,0],.02);
+        for(let i=0;i<3;i++){const mirror=roundedBox(g,[.23,.035,.19],mats.glass,[-.28+i*.28,-.05,.1],.01);mirror.rotation.y=.35;}
+        cylinder(g,.09,.2,mats.cyan,[.35,.18,-.25],'x',16);
+        roundedBox(g,[.18,.12,.12],mats.gold,[-.4,.19,-.25],.015);
+      });
+
+      // Give each component a soft, understated service highlight and add a subtle ground halo.
+      const halo = new THREE.Mesh(new THREE.RingGeometry(2.6,3.5,80),new THREE.MeshBasicMaterial({color:0x6cb7b0,transparent:true,opacity:.08,side:THREE.DoubleSide}));
+      halo.rotation.x=-Math.PI/2; halo.position.y=.006; scene.add(halo);
+
+      /* ---- Scroll is the only input. Nothing on the stage reacts to the pointer. ---- */
+      const baseExplode = new Map(parts.map((part) => [part, part.explode.clone()]));
+      function setSpread(sx, sy, sz) {
+        for (const part of parts) {
+          const base = baseExplode.get(part);
+          part.explode.set(base.x * sx, base.y * sy, base.z * sz);
+        }
+      }
+
+      // The floor sinks while the parts spread, so nothing ends up hidden underneath it.
+      const FLOOR_DROP = 1.5;
+      function setFloor(p) {
+        const y = -FLOOR_DROP * p;
+        floor.position.y = -.03 + y;
+        floorGrid.position.y = -.018 + y;
+        halo.position.y = .006 + y;
+        halo.material.opacity = .08 * (1 - .6 * p);
+      }
+
+      function updatePartTransforms(p) {
+        for (const part of parts) {
+          let local = THREE.MathUtils.clamp((p - part.start) / (part.end - part.start), 0, 1);
+          local = local * local * (3 - 2 * local);
+          part.group.position.copy(part.homePos).addScaledVector(part.explode, local);
+          part.group.rotation.set(
+            part.homeRot.x + part.explodeRot.x * local,
+            part.homeRot.y + part.explodeRot.y * local,
+            part.homeRot.z + part.explodeRot.z * local
+          );
+        }
+      }
+
+      /* ---- Framing: the camera never zooms while scrolling. Its distance is fitted once per screen size so the
+              assembled printer and the fully exploded one both stay inside the area reserved for the model. ---- */
+      const fitBox = new THREE.Box3();
+      const fitPoint = new THREE.Vector3();
+      function projectedBounds(states) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const state of states) {
+          updatePartTransforms(state);
+          printerRoot.updateMatrixWorld(true);
+          for (const part of parts) {
+            fitBox.setFromObject(part.group);
+            for (let i = 0; i < 8; i++) {
+              fitPoint.set(i & 1 ? fitBox.max.x : fitBox.min.x, i & 2 ? fitBox.max.y : fitBox.min.y, i & 4 ? fitBox.max.z : fitBox.min.z).project(camera);
+              if (fitPoint.x < minX) minX = fitPoint.x;
+              if (fitPoint.x > maxX) maxX = fitPoint.x;
+              if (fitPoint.y < minY) minY = fitPoint.y;
+              if (fitPoint.y > maxY) maxY = fitPoint.y;
+            }
+          }
+        }
+        return { minX, maxX, minY, maxY };
+      }
+      function placeCamera(distance) {
+        camera.position.copy(TARGET).addScaledVector(VIEW_DIR, distance);
+        camera.lookAt(TARGET);
+        camera.updateProjectionMatrix();
+        camera.updateMatrixWorld(true);
+      }
+      let layoutKey = '';
+      let frameOffsets = [[0, 0]], frameSize = [1, 1];
+      function layout() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        const key = w + 'x' + h;
+        if (key === layoutKey) return;
+        layoutKey = key;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        const compact = matchMedia('(max-aspect-ratio: 21/20), (max-width: 720px)').matches; // same condition as the stacked CSS
+        const aspect = w / h;
+        // Where the model may sit, as shares of the stage. Desktop: right of the text. Stacked: above the text,
+        // with one area for the assembled printer and a taller one for the exploded view (its text is shorter).
+        const head = 80 / h;
+        const areas = compact
+          ? [{ states: [0], x0: .04, x1: .96, y0: head, y1: Math.max(head + .2, (heroCopy.offsetTop - 4) / h) },
+             { states: [1], x0: .03, x1: .97, y0: head * .5, y1: Math.max(.45, (breakdownCopy.offsetTop - 4) / h) }]
+          : [{ states: [0, 1], x0: .36, x1: .97, y0: .07, y1: .94 }];
+        setSpread(compact ? .38 : .85, compact ? .85 : 1, compact ? .38 : .85);
+        camera.clearViewOffset();
+        let distance = 12;
+        for (let i = 0; i < 5; i++) {
+          placeCamera(distance);
+          let need = 0;
+          for (const area of areas) {
+            const b = projectedBounds(area.states);
+            need = Math.max(need, (b.maxX - b.minX) / ((area.x1 - area.x0) * 2), (b.maxY - b.minY) / ((area.y1 - area.y0) * 2));
+          }
+          distance *= need;
+        }
+        placeCamera(distance);
+        frameOffsets = areas.map((area) => {
+          const b = projectedBounds(area.states);
+          const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+          const wantX = area.x0 + area.x1 - 1, wantY = 1 - (area.y0 + area.y1);
+          return [-(wantX - cx) * w / 2, (wantY - cy) * h / 2];
+        });
+        frameSize = [w, h];
+        scene.fog.near = distance + 2.5;
+        scene.fog.far = distance + 18.5;
+        updatePartTransforms(shown < 0 ? 0 : shown);
+        printerRoot.updateMatrixWorld(true);
+        dirty = true;
+      }
+
+      /* ---- Progress and drawing. Frames are only drawn while something changes. ---- */
+      let storyDistance = 1;
+      function measureStory() { storyDistance = Math.max(1, story.offsetHeight - stage.offsetHeight); }
+      function readProgress() { return Math.min(1, Math.max(0, -story.getBoundingClientRect().top / storyDistance)); }
+      function draw() {
+        updatePartTransforms(shown);
+        setFloor(shown);
+        // Pan (never zoom) from the opening position to the exploded one.
+        const from = frameOffsets[0], to = frameOffsets[frameOffsets.length - 1];
+        const t = THREE.MathUtils.smoothstep(shown, .04, .5);
+        camera.setViewOffset(frameSize[0], frameSize[1], THREE.MathUtils.lerp(from[0], to[0], t), THREE.MathUtils.lerp(from[1], to[1], t), frameSize[0], frameSize[1]);
+        stage.classList.toggle('is-exploding', shown > .08);
+        stage.classList.toggle('is-breakdown', shown > .14);
+        meterFill.style.transform = 'scaleY(' + shown.toFixed(3) + ')';
+        renderer.render(scene, camera);
+        if (canvas.dataset.state !== 'ready') {
+          canvas.dataset.state = 'ready';
+          const note = stage.querySelector('.webgl-fallback');
+          if (note) note.remove();
+        }
+      }
+      let raf = 0, last = 0;
+      function kick() {
+        if (raf) return;
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+      function frame(now) {
+        raf = 0;
+        const dt = Math.min(.1, Math.max(0, (now - last) / 1000));
+        last = now;
+        const target = readProgress();
+        if (shown < 0) shown = target;
+        const ease = reduceMotion ? 1 : 1 - Math.exp(-dt / .18);
+        const next = Math.abs(target - shown) < .0005 ? target : shown + (target - shown) * ease;
+        if (next !== shown || dirty) { shown = next; dirty = false; draw(); }
+        if (shown !== target) raf = requestAnimationFrame(frame);
+      }
+
+      new ResizeObserver(() => { measureStory(); layout(); kick(); }).observe(stage);
+      window.addEventListener('scroll', kick, { passive: true });
+      canvas.addEventListener('webglcontextrestored', () => { dirty = true; kick(); });
+      window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); renderer.dispose(); });
+      // Text height changes when the web fonts arrive, so fit once more then.
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layoutKey = ''; layout(); kick(); });
+      measureStory();
+      layout();
+      kick();
+    }
+  </script>
+
+  <script>
+    // Lightweight 2D specular rim: no React or WebGL dependency.
+    // It is attached only to action buttons; printer-model tabs are untouched.
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('.btn'));
+      if (!buttons.length) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const records = [];
+
+      function draw(record, pointerX, pointerY, active) {
+        const { button, canvas, ctx } = record;
+        const rect = button.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = rect.width + 48;
+        const height = rect.height + 48;
+        const pixelWidth = Math.round(width * dpr);
+        const pixelHeight = Math.round(height * dpr);
+        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+          canvas.width = pixelWidth;
+          canvas.height = pixelHeight;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const x = 24 + rect.width / 2;
+        const y = 24 + rect.height / 2;
+        const radius = Math.min(18, rect.height / 2);
+        const angle = active
+          ? Math.atan2(pointerY - (rect.top + rect.height / 2), pointerX - (rect.left + rect.width / 2))
+          : -Math.PI * .22;
+        const line = getComputedStyle(button).getPropertyValue('--spec-line').trim() || '238,248,255';
+        const base = getComputedStyle(button).getPropertyValue('--spec-base').trim() || '112,132,145';
+
+        // A broad, soft reflection follows the cursor around the rim.
+        const gradient = ctx.createConicGradient(angle, x, y);
+        gradient.addColorStop(0, `rgba(${line},${active ? .98 : .42})`);
+        gradient.addColorStop(.025, `rgba(${line},${active ? .72 : .18})`);
+        gradient.addColorStop(.10, `rgba(${base},.48)`);
+        gradient.addColorStop(.42, `rgba(${base},.20)`);
+        gradient.addColorStop(.78, `rgba(${base},.20)`);
+        gradient.addColorStop(.96, `rgba(${base},.42)`);
+        gradient.addColorStop(1, `rgba(${line},${active ? .98 : .42})`);
+
+        ctx.save();
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = gradient;
+        ctx.shadowColor = `rgba(${line},${active ? .52 : .16})`;
+        ctx.shadowBlur = active ? 15 : 6;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(24.65, 24.65, rect.width - 1.3, rect.height - 1.3, radius);
+        else ctx.rect(24.65, 24.65, rect.width - 1.3, rect.height - 1.3);
+        ctx.stroke();
+
+        // A finer inner glint gives the edge a glass-like finish.
+        ctx.shadowBlur = active ? 8 : 3;
+        ctx.globalAlpha = active ? .58 : .2;
+        ctx.lineWidth = .55;
+        ctx.strokeStyle = `rgba(${line},1)`;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      buttons.forEach(button => {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'specular-edge';
+        canvas.style.pointerEvents = 'none';
+        canvas.setAttribute('aria-hidden', 'true');
+        button.prepend(canvas);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const record = { button, canvas, ctx };
+        records.push(record);
+        draw(record, 0, 0, false);
+      });
+
+      let pointer = { x: 0, y: 0 };
+      let activeRecord = null;
+      let frame = 0;
+      function render() {
+        frame = 0;
+        records.forEach(record => draw(record, pointer.x, pointer.y, record === activeRecord));
+      }
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+      if (!reducedMotion) {
+        window.addEventListener('pointermove', event => {
+          pointer = { x: event.clientX, y: event.clientY };
+          activeRecord = records.find(({ button }) => {
+            const r = button.getBoundingClientRect();
+            return pointer.x >= r.left - 32 && pointer.x <= r.right + 32 &&
+                   pointer.y >= r.top - 32 && pointer.y <= r.bottom + 32;
+          }) || null;
+          schedule();
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => {
+          activeRecord = null;
+          schedule();
+        });
+      }
+      window.addEventListener('resize', schedule, { passive: true });
+      window.addEventListener('scroll', schedule, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
